@@ -1,1 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From B2 to C1 · Imperialism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier d'écriture, net et motivant, pour Terminale LLCER
+   IDEA: une copie annotée au surligneur, comme rendue par le prof
+   PICTURE: les deux paragraphes côte à côte, surlignés par catégorie
+   COLOUR and TYPE: bleu nuit + corail, Source Serif pour les textes, Inter pour l'interface
+   LAYOUT: écrans un par un, onglets en haut, Précédent / Suivant en bas */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2f8,#0d1626);--card:light-dark(#ffffff,#16233a);--ink:light-dark(#13213c,#e6ecf5);--soft:light-dark(#5a6a85,#9fb0c9);--line:light-dark(#d8e0ec,#2a3a56);
+--navy:#13213c;--navy2:#1f3a63;--coral:#e4572e;--coral-lt:light-dark(#fde9e2,#3a2119);
+--verb:#2563eb;--verb-lt:light-dark(#e6eefd,#1b2c52);
+--lex:#0f8a5f;--lex-lt:light-dark(#e2f5ec,#143628);
+--nu:#7c3aed;--nu-lt:light-dark(#f0e9fd,#2a1d4a);
+--link:#b26a00;--link-lt:light-dark(#fff1d6,#3a2a0e);
+--syn:#0e7490;--syn-lt:light-dark(#dff3f7,#0f2f38);
+--ex:#c2410c;--ex-lt:light-dark(#ffe9dc,#3b2010);
+--ok:#0f8a5f;--bad:#c62828}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px max(4vw,16px) 0;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(228,87,46,.45),transparent 70%)}
+header h1{margin:0;font-size:clamp(24px,3.4vw,38px);line-height:1.1;font-weight:800;position:relative}
+header p{margin:6px 0 16px;color:#c9d6ea;position:relative;max-width:70ch}
+nav{display:flex;gap:4px;overflow-x:auto;position:relative}
+nav button{flex:none;border:0;background:rgba(255,255,255,.08);color:#dbe5f3;font:600 14px Inter,sans-serif;padding:12px 16px;border-radius:10px 10px 0 0;cursor:pointer;min-height:44px}
+nav button.on{background:var(--bg);color:var(--ink)}
+nav button:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 40px}
+.screen{display:none;animation:in .35s ease}.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 6px}
+.lead{color:var(--soft);margin:0 0 20px;max-width:75ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px);box-shadow:0 2px 10px rgba(19,33,60,.06)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;font:700 12px Inter,sans-serif;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+.tag.b2{background:#e3e8f0;color:#41506a}.tag.c1{background:var(--coral);color:#fff}
+.para{font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.95;margin:0}
+/* légende */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{border:2px solid transparent;font:600 14px Inter,sans-serif;padding:8px 14px;border-radius:30px;cursor:pointer;min-height:40px}
+.chip.on{border-color:currentColor}
+.chip[data-c=verb]{background:var(--verb-lt);color:var(--verb)}.chip[data-c=lex]{background:var(--lex-lt);color:var(--lex)}
+.chip[data-c=nu]{background:var(--nu-lt);color:var(--nu)}.chip[data-c=link]{background:var(--link-lt);color:var(--link)}
+.chip[data-c=syn]{background:var(--syn-lt);color:var(--syn)}.chip[data-c=ex]{background:var(--ex-lt);color:var(--ex)}
+.chip[data-c=all]{background:var(--card);color:var(--ink);border-color:var(--line)}
+/* surlignages */
+.hl{font-weight:600;padding:2px 4px;border-radius:4px;cursor:pointer;transition:opacity .2s,filter .15s;border-bottom:2px solid}
+.hl:hover{filter:brightness(.92)}
+.hl.verb{background:var(--verb-lt);color:var(--verb)}.hl.lex{background:var(--lex-lt);color:var(--lex)}
+.hl.nu{background:var(--nu-lt);color:var(--nu)}.hl.link{background:var(--link-lt);color:var(--link)}
+.hl.syn{background:var(--syn-lt);color:var(--syn)}.hl.ex{background:var(--ex-lt);color:var(--ex)}
+.hl.sel{outline:2px solid var(--coral);outline-offset:1px}
+.focus .hl:not(.match){opacity:.28;filter:grayscale(1)}
+.b2w{border-bottom:2px dashed #8a97ad;padding:0 2px;transition:background .2s}
+.b2w.lit{background:var(--coral-lt);border-color:var(--coral);border-radius:3px}
+.br{font:700 10px Inter,sans-serif;vertical-align:super;color:var(--soft);margin-left:2px}
+/* panneau d'explication */
+#panel{margin-top:18px;border-left:5px solid var(--coral);background:var(--card);border-radius:0 14px 14px 0;padding:16px 20px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:108px}
+#panel .pc{font:700 12px Inter;text-transform:none;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:8px}
+#panel .pair{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:'Source Serif 4',serif;font-size:18px;margin-bottom:6px}
+#panel .from{color:var(--soft);text-decoration:line-through;text-decoration-color:rgba(138,151,173,.6)}
+#panel .to{font-weight:600}
+#panel .why{margin:0;color:var(--ink)}
+.hint{color:var(--soft);font-style:italic;margin:0}
+/* straight to the point */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:8px}
+.rule h3{margin:0 0 10px;font-size:18px;display:flex;gap:10px;align-items:baseline}
+.rule h3 b{background:var(--coral);color:#fff;border-radius:8px;padding:1px 9px;font-size:15px;flex:none}
+.ba{display:grid;gap:8px}
+.before,.after{font-family:'Source Serif 4',serif;font-size:16.5px;padding:10px 14px;border-radius:10px;line-height:1.55}
+.before{background:light-dark(#f3f5f9,#1b2840);color:var(--soft)}
+.before::before{content:"Avant · " attr(data-n) " mots";display:block;font:700 12px Inter;color:#8a97ad;margin-bottom:2px}
+.after{background:var(--lex-lt);color:var(--ink)}
+.after::before{content:"Après · " attr(data-n) " mots";display:block;font:700 12px Inter;color:var(--lex);margin-bottom:2px}
+.brief{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:20px 24px;margin-bottom:18px;display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.brief p{margin:0;flex:1 1 360px;font-size:17px}
+.big{font:800 clamp(30px,4vw,44px)/1 Inter;color:var(--coral);flex:none}
+.big small{display:block;font:500 13px Inter;color:#c9d6ea;margin-top:4px}
+/* exercices */
+.ex-item{border-top:1px solid var(--line);padding:16px 0}
+.ex-item:first-of-type{border-top:0}
+.ex-src{font-family:'Source Serif 4',serif;font-size:17px;margin:0 0 8px}
+.ex-src em{color:var(--soft);font-style:normal;font-family:Inter;font-size:13px;font-weight:600;margin-left:6px}
+textarea{width:100%;font:16px/1.5 'Source Serif 4',serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;min-height:62px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn{border:0;background:var(--navy2);color:#fff;font:600 14px Inter;padding:11px 18px;border-radius:10px;cursor:pointer;min-height:44px}
+.btn.alt{background:var(--coral)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.count{font:700 13px Inter;padding:6px 12px;border-radius:20px;background:light-dark(#eef2f8,#1b2840)}
+.count.win{background:var(--lex-lt);color:var(--lex)}
+.model{display:none;margin-top:10px}.model.on{display:block}
+/* lexique */
+.lexgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-bottom:22px}
+.lexcol h3{margin:0 0 10px;font-size:16px}
+.lexcol ul{list-style:none;margin:0;padding:0}
+.lexcol li{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line);font-family:'Source Serif 4',serif;font-size:16.5px}
+.lexcol li:last-child{border:0}
+.lexcol .o{color:var(--soft)}.lexcol .n{font-weight:600}
+.arrow{color:var(--coral);font-weight:800}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.match button{width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 16px 'Source Serif 4',serif;padding:11px 14px;border-radius:10px;cursor:pointer;min-height:48px;margin-bottom:8px;transition:all .15s}
+.match button.pick{border-color:var(--coral);background:var(--coral-lt)}
+.match button.done{border-color:var(--ok);background:var(--lex-lt);color:var(--lex);cursor:default}
+.match button.no{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.locked{opacity:.45;pointer-events:none;filter:grayscale(.6)}
+.gap{font-family:'Source Serif 4',serif;font-size:17.5px;margin:0;padding:10px 0;border-bottom:1px dashed var(--line);line-height:2.1}
+.gap input{font:600 16px 'Source Serif 4',serif;border:0;border-bottom:2px solid var(--navy2);background:var(--verb-lt);color:var(--ink);padding:3px 6px;border-radius:4px 4px 0 0;width:9.5em}
+.gap input.ok{border-color:var(--ok);background:var(--lex-lt)}.gap input.ko{border-color:var(--bad);background:#fdecec;color:#7a1a1a}
+.gap .sol{font:600 13px Inter;color:var(--bad);margin-left:6px}
+.score{font:800 22px Inter;color:var(--coral)}
+/* phrases de la classe */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.q{position:relative;padding-left:22px}
+.q::before{content:"“";position:absolute;left:12px;top:2px;font:800 52px/1 'Source Serif 4',serif;color:var(--coral);opacity:.5}
+.q p{font-family:'Source Serif 4',serif;font-size:17px;margin:0 0 10px;padding-left:16px}
+.q .why{font-size:13.5px;color:var(--soft);padding-left:16px}
+.q .why b{color:var(--ink)}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+@media(max-width:600px){.para{font-size:17px;line-height:1.85}.match{grid-template-columns:minmax(0,1fr)}.gap input{width:8em}}
+</style>
+</head>
+<body>
+<header>
+  <h1>From B2 to C1 · British and American Imperialism</h1>
+  <p>Ce que vos copies faisaient déjà bien, et comment aller plus loin : aller droit au but, enrichir son lexique, construire des phrases de niveau C1.</p>
+  <nav id="nav">
+    <button data-s="0" class="on">1 · Les deux modèles</button>
+    <button data-s="1">2 · Straight to the point</button>
+    <button data-s="2">3 · Enrichissement lexical</button>
+    <button data-s="3">4 · Défi lexical</button>
+    <button data-s="4">5 · Vos meilleures phrases</button>
+  </nav>
+</header>
 
+<main>
+<!-- ÉCRAN 1 -->
+<section class="screen on" id="s0">
+  <h2>Même contenu, deux niveaux</h2>
+  <p class="lead">Les idées sont les mêmes. Clique sur un passage surligné du modèle C1 : son équivalent B2 s'allume à gauche et l'explication s'affiche en bas. Clique sur une couleur pour n'afficher qu'une catégorie.</p>
+  <div class="legend" id="legend">
+    <button class="chip on" data-c="all">Tout afficher</button>
+    <button class="chip" data-c="verb">Verbes précis</button>
+    <button class="chip" data-c="lex">Noms et adjectifs</button>
+    <button class="chip" data-c="nu">Nuance</button>
+    <button class="chip" data-c="link">Connecteurs</button>
+    <button class="chip" data-c="syn">Syntaxe</button>
+    <button class="chip" data-c="ex">Exemples intégrés</button>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag b2">Modèle B2</span>
+      <p class="para">British and American imperialism <span class="b2w" data-p="goals">had similar goals</span>: both <span class="b2w" data-p="want">wanted</span> raw materials, new markets and <span class="b2w" data-p="wider">a larger sphere of influence</span>, and both relied on naval dominance. They also <span class="b2w" data-p="belief">believed in their cultural superiority</span>. <span class="b2w" data-p="however">However, their methods were different.</span> Britain built <span class="b2w" data-p="vast">a large territorial empire</span> and used hard power, <span class="b2w" data-p="whereas">while</span> the USA <span class="b2w" data-p="sought">preferred</span> strategic bases, <span class="b2w" data-p="exbases">for example in Hawaii</span>, and the Panama Canal. <span class="b2w" data-p="1945">After the Second World War,</span> decolonisation <span class="b2w" data-p="eroded">weakened</span> the British Empire, while the USA <span class="b2w" data-p="emerged">became</span> a global superpower. <span class="b2w" data-p="question">Today, their influence still exists.</span> English is <span class="b2w" data-p="lingua">spoken all over the world</span>, the USA <span class="b2w" data-p="shapes">dominates</span> the global economy, and the British Museum still displays <span class="b2w" data-p="artefacts">objects from former colonies</span>, which creates debates about postcolonial legacy.</p>
+    </div>
+    <div class="card" id="c1card">
+      <span class="tag c1">Modèle C1</span>
+      <p class="para" id="c1"></p>
+    </div>
+  </div>
+  <div id="panel"><p class="hint">Clique sur un passage surligné du modèle C1 pour voir comment il améliore le B2.</p></div>
+</section>
+
+<!-- ÉCRAN 2 -->
+<section class="screen" id="s1">
+  <h2>Straight to the point</h2>
+  <p class="lead">Un paragraphe C1 n'est pas plus long qu'un paragraphe B2 : il est plus dense, et chaque mot y a une fonction. Les exemples ci-dessous viennent de vos copies (corrigées pour l'orthographe, pour se concentrer sur la concision).</p>
+  <div class="brief">
+    <div class="big" id="gain">−0 %<small>de mots en moyenne sur ces exemples, sans perdre une idée</small></div>
+    <p>Le correcteur lit vite. Une phrase courte, avec un sujet clair et un verbe fort, montre que tu maîtrises ton idée. Une phrase longue et floue montre surtout que tu la cherches encore.</p>
+  </div>
+  <div class="rules" id="rules"></div>
+
+  <div class="card" style="margin-top:22px">
+    <h2 style="font-size:22px">À toi : réécris en allant droit au but</h2>
+    <p class="lead" style="margin-bottom:6px">Garde toutes les idées et retire tout ce qui ne sert à rien. Le compteur te dit si tu bats l'objectif, puis compare avec la proposition.</p>
+    <div id="rewrite"></div>
+  </div>
+</section>
+
+<!-- ÉCRAN 3 -->
+<section class="screen" id="s2">
+  <h2>Enrichissement lexical : remplace le mot passe-partout</h2>
+  <p class="lead">Les mots de gauche sont corrects mais vagues : ils vont partout, donc ils ne disent rien de précis. Ceux de droite disent exactement ce qui s'est passé. Tous viennent du modèle C1 ou de vos copies.</p>
+  <div class="lexgrid" id="lexgrid"></div>
+  <div class="card">
+    <h2 style="font-size:22px">Associer : retrouve l'équivalent C1</h2>
+    <p class="lead" style="margin-bottom:12px">Clique sur un mot B2, puis sur son équivalent C1. Complète les 8 paires pour débloquer le défi.</p>
+    <div class="row" style="margin:0 0 12px"><span class="count" id="mcount">0 / 8</span></div>
+    <div class="match"><div id="mleft"></div><div id="mright"></div></div>
+  </div>
+</section>
+
+<!-- ÉCRAN 4 -->
+<section class="screen" id="s3">
+  <h2>Défi lexical</h2>
+  <p class="lead" id="lockmsg">Termine d'abord l'association de l'écran 3 pour débloquer le défi.</p>
+  <div class="card locked" id="defi">
+    <p class="lead" style="margin-bottom:8px">Complète chaque phrase avec le mot C1. La première lettre est donnée.</p>
+    <div id="gaps"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn alt" id="check">Vérifier</button>
+      <button class="btn ghost" id="reset">Recommencer</button>
+      <span class="score" id="score"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ÉCRAN 5 -->
+<section class="screen" id="s4">
+  <h2>Vos meilleures phrases</h2>
+  <p class="lead">Ces phrases viennent de vos copies (parfois légèrement corrigées). Elles ont servi à construire le modèle C1 : vous aviez déjà les bons outils.</p>
+  <div class="quotes" id="quotes"></div>
+</section>
+
+<div class="foot">
+  <button class="btn ghost" id="prev">← Précédent</button>
+  <button class="btn" id="next">Suivant →</button>
+</div>
+</main>
+
+<script>
+{
+const CAT={verb:"Verbe précis",lex:"Nom / adjectif",nu:"Nuance",link:"Connecteur",syn:"Syntaxe",ex:"Exemple intégré"};
+/* [texte, catégorie, id de la paire B2 ou "", équivalent B2, explication, orthographe britannique ?] */
+const C1=[
+["Although separated by scale and chronology,","syn","","British and American imperialism had similar goals.","Ouverture par une concession : dès la première ligne, tu montres que tu vois les différences et les points communs. La phrase entre directement dans l'idée, sans parler des documents."],
+" British and American imperialisms ",
+["converged around","verb","goals","had similar goals","Un seul verbe précis remplace « avoir + nom ». <i>Converge</i> fait image : deux trajectoires qui se rejoignent."],
+" the same ambitions: ",
+["securing","verb","want","wanted","<i>Want</i> exprime un désir. <i>Secure</i> exprime une action : obtenir et garder sous contrôle."],
+" raw materials, new markets and ",
+["a wider sphere of influence","lex","wider","a larger sphere of influence","Collocation fixe : on dit <i>a wider sphere of influence</i>. Une collocation juste vaut plus qu'un mot rare."],
+", and controlling the sea, ",
+["where every country on earth exchanges goods","syn","","(absent)","Une relative explique en quelques mots <b>pourquoi</b> la mer compte. Le B2 affirme, le C1 justifie."],
+". Both were also ",
+["driven by a belief in cultural superiority","verb","belief","They also believed in their cultural superiority","Le passif <i>driven by</i> fait de la croyance un moteur : c'est elle qui pousse les empires."],
+": Britain ",
+["claimed","verb","","said","<i>Claim</i> marque une prise de distance : c'est ce que les Britanniques prétendaient, pas forcément la vérité."],
+" to bring modernity to the territories it ",
+["colonised","lex","","colonised","Orthographe britannique : <i>-ise</i>. Les Américains écrivent <i>colonized</i>.",1],
+", while Americans saw their expansion as ",
+["divinely ordained","nu","","God wanted them to expand","Deux mots au lieu de cinq, et c'est le vocabulaire exact du <i>Manifest Destiny</i>."],
+". ",
+["Their methods, however, differed markedly.","link","however","However, their methods were different.","<i>However</i> en incise, au milieu de la phrase, est plus élégant qu'en tête. Le verbe <i>differ</i> et l'adverbe <i>markedly</i> remplacent <i>were different</i>."],
+" Britain built ",
+["a vast territorial empire","lex","vast","a large territorial empire","<i>Vast</i> évoque l'étendue géographique. <i>Large</i> ne dit que la taille."],
+" ",
+["rooted in","verb","","based on","Métaphore de la racine : le système était profondément ancré dans le mercantilisme."],
+" mercantilism, naval dominance and indirect rule, ",
+["whereas","link","whereas","while","<i>Whereas</i> marque une opposition nette. <i>While</i> peut aussi vouloir dire « pendant que »."],
+" the United States, ",
+["left with a surplus of industrial goods once the Western frontier had closed","syn","","(absent)","Participiale + cause : la phrase explique <b>pourquoi</b> les États-Unis cherchent des marchés. Ici, le past perfect est justifié : la frontière se ferme <b>avant</b>."],
+", ",
+["sought","verb","sought","preferred","<i>Seek / sought / sought</i> : chercher activement à obtenir. Verbe irrégulier à connaître."],
+" a strategic and commercial sphere of influence, built on the Panama Canal and on naval bases ",
+["stretching from the Caribbean to Hawaii","ex","exbases","for example in Hawaii","L'exemple est intégré à la phrase au lieu d'être ajouté avec <i>for example</i>. Deux lieux montrent l'étendue du réseau."],
+". ",
+["After 1945, their fortunes diverged:","link","1945","After the Second World War,","Date précise, verbe qui fait écho à <i>converged</i> au début, et deux-points qui annoncent l'explication."],
+" ",
+["imperial overstretch","lex","","too much expansion","Notion historique précise : un empire trop étendu pour ses moyens."],
+" and independence movements, ",
+["epitomised by Gandhi's Salt March","ex","","for example Gandhi","<i>Epitomise</i> : être l'exemple parfait de. L'exemple devient un argument.",1],
+", ",
+["gradually","nu","","(absent)","L'adverbe nuance : l'empire ne s'est pas effondré d'un coup."],
+" ",
+["eroded","verb","eroded","weakened","<i>Erode</i> : user peu à peu, comme l'eau sur la roche. Plus précis que <i>weaken</i>."],
+" the British Empire, while the USA ",
+["emerged as","verb","emerged","became","<i>Emerge as</i> : apparaître comme une puissance nouvelle. <i>Become</i> va partout."],
+" a global superpower. ",
+["Yet has their influence truly ended?","link","question","Today, their influence still exists.","<i>Yet</i> introduit l'écho contemporain. La question rhétorique (avec inversion) relance l'argumentation au lieu de l'affirmer."],
+" ",
+["At its height","lex","","When it was the biggest","Expression figée : à son apogée."],
+", the British Empire ruled ",
+["a quarter of the world's population","ex","","(absent)","Un chiffre précis vaut mieux qu'un adjectif comme <i>huge</i>."],
+"; today, English is ",
+["the global lingua franca","lex","lingua","spoken all over the world","Terme exact pour une langue commune utilisée entre locuteurs de langues différentes."],
+", American hegemony ",
+["still shapes","verb","shapes","dominates","<i>Shape</i> : donner forme. Plus nuancé que <i>dominate</i>, et <i>still</i> fait le lien passé / présent."],
+" the world ",
+["in political, economic and social terms","syn","","(absent)","Tournure idiomatique pour énumérer des domaines. Erreur fréquente : <i>in a political aspects</i>."],
+", and the British Museum continues to display ",
+["artefacts","lex","artefacts","objects","Orthographe britannique : <i>artefacts</i> (US : <i>artifacts</i>). Mot exact pour un objet ancien de valeur historique.",1],
+" from countries that are now free."
+];
+const c1=document.getElementById('c1');
+c1.innerHTML=C1.map((x,i)=>typeof x==='string'?x:`<span class="hl ${x[1]}" data-i="${i}" tabindex="0">${x[0]}${x[5]?'<span class="br">🇬🇧</span>':''}</span>`).join('');
+const panel=document.getElementById('panel');
+function show(el){
+  const x=C1[+el.dataset.i];
+  document.querySelectorAll('.hl.sel').forEach(h=>h.classList.remove('sel'));
+  document.querySelectorAll('.b2w.lit').forEach(h=>h.classList.remove('lit'));
+  el.classList.add('sel');
+  if(x[2]){const b=document.querySelector(`.b2w[data-p="${x[2]}"]`);if(b)b.classList.add('lit');}
+  const v=getComputedStyle(document.documentElement).getPropertyValue('--'+x[1]);
+  panel.innerHTML=`<span class="pc" style="background:${v};color:#fff">${CAT[x[1]]}</span>
+  <div class="pair"><span class="from">B2 : ${x[3]}</span><span class="arrow">→</span><span class="to">C1 : ${x[0]}</span></div><p class="why">${x[4]}</p>`;
+}
+c1.addEventListener('click',e=>{const h=e.target.closest('.hl');if(h)show(h)});
+c1.addEventListener('keydown',e=>{if(e.key==='Enter'){const h=e.target.closest('.hl');if(h)show(h)}});
+document.getElementById('legend').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));
+  const card=document.getElementById('c1card'),c=b.dataset.c;
+  card.classList.toggle('focus',c!=='all');
+  document.querySelectorAll('#c1 .hl').forEach(h=>h.classList.toggle('match',h.classList.contains(c)));
+});
+
+/* Straight to the point */
+const RULES=[
+["Entre directement dans l'idée","Ne décris pas les documents : le correcteur les connaît.","These two videos deal with different conquests of the world by two different countries, Britain and America.","Although separated by scale and chronology, British and American imperialisms converged around the same ambitions."],
+["Une idée par phrase","Si tu t'essouffles en lisant ta phrase à voix haute, coupe-la.","Also for the US, even if today it's not comparable, the US empire seems to be finished, their influence is still existing today.","Although the US empire seems to have ended, its influence still exists today."],
+["Trois éléments maximum dans une liste","Au-delà, plus personne ne retient rien : choisis les plus importants.","American imperialism favoured strategic bases, sea power, overseas expansion, industrial development and commercial expansion.","American imperialism favoured strategic bases, sea power and commercial expansion."],
+["Un verbe fort plutôt que « verbe faible + nom »","<i>make an exportation</i>, <i>have a domination</i>… : le vrai verbe existe souvent.","They used their own resources to make exportation and gain profits.","They exported their surplus goods for profit."],
+["Supprime les mots vides","<i>really, very, extremely, a lot of, things</i> : ils prennent de la place et n'apportent aucune information.","Independence movements, like in India with the extremely famous Gandhi, really weakened the British Empire.","Independence movements, such as Gandhi's in India, weakened the British Empire."],
+["Remplace l'adjectif par un fait","<i>huge</i> ou <i>very big</i> ne prouvent rien. Un chiffre ou un exemple, si.","The British Empire was a very, very big empire that controlled a lot of territories.","At its height, the British Empire ruled a quarter of the world's population."]
+];
+const wc=s=>s.replace(/<[^>]+>/g,'').trim().split(/\s+/).filter(Boolean).length;
+document.getElementById('rules').innerHTML=RULES.map((r,i)=>`<div class="card rule"><h3><b>${i+1}</b>${r[0]}</h3><p class="hint" style="margin:-4px 0 10px">${r[1]}</p><div class="ba"><div class="before" data-n="${wc(r[2])}">${r[2]}</div><div class="after" data-n="${wc(r[3])}">${r[3]}</div></div></div>`).join('');
+
+const RW=[
+["In these two videos, we can see that Britain and the USA both had the goal of getting raw materials and new markets.","Britain and the USA both sought raw materials and new markets.",11],
+["The USA made the decision to make an annexation of Hawaii because it was a place that was strategic for their navy.","The USA annexed Hawaii, a strategic naval base.",10],
+["There was a process of decolonisation that happened after the Second World War and it made the British Empire weaker and weaker.","After 1945, decolonisation gradually eroded the British Empire.",10],
+["Today, English is a language that is spoken by a lot of people all around the world, which is a thing that shows the influence of Britain.","Today, English is the global lingua franca, a lasting sign of British influence.",14],
+["The Americans really believed that God wanted them to expand, and they used this idea to justify the fact that they took new lands.","Americans believed their expansion was divinely ordained, which justified their annexations.",13]
+];
+{const all=RULES.map(r=>[r[2],r[3]]).concat(RW.map(r=>[r[0],r[1]]));
+ const g=Math.round(100*all.reduce((s,p)=>s+(1-wc(p[1])/wc(p[0])),0)/all.length);
+ document.getElementById('gain').firstChild.textContent='−'+g+' %';}
+document.getElementById('rewrite').innerHTML=RW.map((r,i)=>`<div class="ex-item"><p class="ex-src">${r[0]}<em>${wc(r[0])} mots · objectif : ${r[2]} max</em></p>
+<textarea id="t${i}" aria-label="Ta réécriture" placeholder="Ta version…"></textarea>
+<div class="row"><span class="count" id="n${i}">0 mot</span><button class="btn ghost" data-m="${i}">Voir une proposition</button></div>
+<div class="model" id="m${i}"><div class="after" data-n="${wc(r[1])}">${r[1]}</div></div></div>`).join('');
+RW.forEach((r,i)=>{const t=document.getElementById('t'+i),n=document.getElementById('n'+i);
+  t.addEventListener('input',()=>{const k=wc(t.value);n.textContent=k+(k>1?' mots':' mot')+(k&&k<=r[2]?' · objectif atteint ✓':'');n.classList.toggle('win',k>0&&k<=r[2]);});});
+document.getElementById('rewrite').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=document.getElementById('m'+b.dataset.m);m.classList.toggle('on');b.textContent=m.classList.contains('on')?'Masquer la proposition':'Voir une proposition';});
+
+/* Lexique */
+const LEX=[
+["Verbes","verb",[["want","seek / pursue"],["use","rely on / draw on"],["become","emerge as"],["weaken","erode / undermine"],["take (a land)","annex / seize"],["be based on","be rooted in"],["affect","shape"],["create debates about","fuel debates over"]]],
+["Noms et adjectifs","lex",[["big, large","vast"],["a larger sphere","a wider sphere of influence"],["power, domination","hegemony"],["at its biggest","at its height"],["spoken everywhere","the global lingua franca"],["too much expansion","imperial overstretch"],["objects","artefacts 🇬🇧"]]],
+["Nuance","nu",[["very different","markedly different"],["slowly","gradually"],["quite similar","broadly similar"],["really ended","truly ended"],["God's plan","divinely ordained"]]],
+["Connecteurs","link",[["However, … (en tête)","…, however, … (en incise)"],["while (opposition)","whereas"],["But / However (pour conclure)","Yet"],["for example","such as / epitomised by"],["that is to say","namely"],["After the war,","After 1945, … :"]]]
+];
+document.getElementById('lexgrid').innerHTML=LEX.map(g=>`<div class="card lexcol"><h3><span class="hl ${g[1]}" style="cursor:default">${g[0]}</span></h3><ul>${g[2].map(p=>`<li><span class="o">${p[0]}</span><span class="arrow">→</span><span class="n">${p[1]}</span></li>`).join('')}</ul></div>`).join('');
+
+const PAIRS=[["wanted","sought"],["used","relied on"],["became","emerged as"],["weakened","eroded"],["based on","rooted in"],["big","vast"],["created debates about","fuelled debates over"],["spoken everywhere","the global lingua franca"]];
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+let pick=null,found=0;
+function buildMatch(){
+  found=0;pick=null;document.getElementById('mcount').textContent='0 / 8';document.getElementById('mcount').classList.remove('win');
+  document.getElementById('mleft').innerHTML=shuf(PAIRS.map((p,i)=>`<button data-k="${i}" data-side="l">${p[0]}</button>`)).join('');
+  document.getElementById('mright').innerHTML=shuf(PAIRS.map((p,i)=>`<button data-k="${i}" data-side="r">${p[1]}</button>`)).join('');
+}
+buildMatch();
+document.querySelector('.match').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.classList.contains('done'))return;
+  if(!pick||pick.dataset.side===b.dataset.side){if(pick)pick.classList.remove('pick');pick=b;b.classList.add('pick');return;}
+  if(pick.dataset.k===b.dataset.k){[pick,b].forEach(x=>{x.classList.remove('pick');x.classList.add('done')});found++;
+    const c=document.getElementById('mcount');c.textContent=found+' / 8'+(found===8?' · défi débloqué ✓':'');
+    if(found===8){c.classList.add('win');unlock();}}
+  else{const p=pick;[p,b].forEach(x=>{x.classList.add('no');setTimeout(()=>x.classList.remove('no','pick'),400)});}
+  pick=null;
+});
+function unlock(){document.getElementById('defi').classList.remove('locked');document.getElementById('lockmsg').textContent='Défi débloqué : à toi de jouer, en silence !';}
+
+/* Défi */
+/* [avant, indice, après, réponses acceptées] */
+const GAPS=[
+["Both empires","s…","new markets for their surplus goods.",["sought"]],
+["The British Empire was","r…","in mercantilism and naval dominance.",["rooted"]],
+["After 1945, decolonisation gradually","e…","the British Empire.",["eroded","undermined"]],
+["The USA","e…","as a global superpower.",["emerged"]],
+["Imperial","o…","left Britain economically and militarily exhausted.",["overstretch"]],
+["Americans saw their expansion as","d…","ordained.",["divinely"]],
+["Today, English is the global","l… f…",".",["lingua franca"]],
+["Their imperial past still","f…","debates over sovereignty and postcolonial legacy.",["fuels"]]
+];
+function buildGaps(){
+  document.getElementById('gaps').innerHTML=GAPS.map((g,i)=>`<p class="gap">${i+1}. ${g[0]} <input id="g${i}" placeholder="${g[1]}" aria-label="Mot ${i+1}" autocomplete="off" spellcheck="false">${g[2]==='.'?'':' '}${g[2]}<span class="sol" id="sol${i}"></span></p>`).join('');
+  document.getElementById('score').textContent='';
+}
+buildGaps();
+document.getElementById('check').addEventListener('click',()=>{
+  let s=0;GAPS.forEach((g,i)=>{const inp=document.getElementById('g'+i),v=inp.value.trim().toLowerCase().replace(/\s+/g,' ');
+    const ok=g[2].includes(v);inp.classList.toggle('ok',ok);inp.classList.toggle('ko',!ok);
+    document.getElementById('sol'+i).textContent=ok?'':'→ '+g[2][0];if(ok)s++;});
+  document.getElementById('score').textContent=s+' / '+GAPS.length+(s===GAPS.length?' · parfait !':'');
+});
+document.getElementById('reset').addEventListener('click',buildGaps);
+
+/* Phrases de la classe */
+const Q=[
+["Although separated by scale and chronology, British and American imperialisms converged around the expansion of their territories.","Concession + verbe précis : une ouverture de niveau C1."],
+["Britain relied on centuries of formal territorial rule, whereas late-nineteenth-century American imperialism favoured strategic bases and sea power, yet both relied on trade routes and naval dominance.","Différences et points communs dans une seule phrase."],
+["Not only did the colonised peoples want independence, but they also organised resistance.","Inversion après <i>Not only</i> : structure d'insistance très appréciée."],
+["Britain had a vast, global empire rooted in mercantilism, naval dominance and indirect rule.","Trois notions précises, liste équilibrée."],
+["The closing of the Western frontier created a surplus of industrial goods, which forced the USA to find new markets.","Une chaîne de causes claire : le raisonnement est visible."],
+["Imperial overstretch and economic and military exhaustion after the two World Wars weakened Britain.","Notion historique exacte."],
+["Whereas Britain built a vast territorial empire, the United States sought a strategic and commercial sphere of influence.","Opposition nette, deux groupes nominaux qui se répondent."],
+["The British believed they could \"civilise\" their colonies and bring them progress.","Les guillemets marquent la prise de distance."],
+["Although their hard power has ended, does their soft power still endure?","Question rhétorique qui pose une vraie problématique."],
+["At its height, the British Empire ruled a quarter of the world's population; today, almost every educated person uses English.","Un fait précis relié au présent."],
+["Why does the British Museum continue to display artefacts from countries that are now free?","Un écho contemporain concret et engagé."],
+["Their imperial past still affects former colonies and creates debates about sovereignty and postcolonial legacy.","Un vocabulaire de synthèse juste, à enrichir avec <i>fuels debates over</i>."]
+];
+document.getElementById('quotes').innerHTML=Q.map(q=>`<div class="card q"><p>${q[0]}</p><div class="why"><b>Pourquoi ça marche :</b> ${q[1]}</div></div>`).join('');
+
+/* Navigation */
+let cur=0;const N=5;
+function go(i){cur=Math.max(0,Math.min(N-1,i));
+  document.querySelectorAll('.screen').forEach((s,k)=>s.classList.toggle('on',k===cur));
+  document.querySelectorAll('#nav button').forEach((b,k)=>b.classList.toggle('on',k===cur));
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===N-1;
+  window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.s)});
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+go(0);
+}
+</script>
+</body>
+</html>
